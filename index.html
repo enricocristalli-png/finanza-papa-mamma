@@ -119,6 +119,16 @@ tfoot td{border-top:2px solid var(--bordo-forte);font-weight:650;background:#faf
 .segnaposto{background:var(--bianco);border:1px dashed var(--bordo-forte);border-radius:var(--r);padding:88px 20px;text-align:center;color:var(--grigio-chiaro);margin:20px 0}
 .segnaposto b{display:block;color:var(--grigio);font-size:16px;margin-bottom:6px;font-weight:600}
 
+/* ---- componente temporaneo di verifica deploy: solo Famiglia ---- */
+.blocco-test-deploy{
+  display:flex;align-items:center;justify-content:center;min-height:190px;
+  margin:20px 0 24px;padding:32px;background:#c62828;color:#fff;
+  border:4px solid #8e1717;border-radius:16px;
+  box-shadow:0 8px 24px rgba(142,23,23,.24);
+  font-size:clamp(54px,10vw,88px);font-weight:900;letter-spacing:.12em;
+  text-align:center;text-transform:uppercase;
+}
+
 /* ---- dashboard ---- */
 .pannello-anno{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--r);padding:20px 22px;margin:20px 0 26px}
 .titolo-sez{margin:0 0 4px;font-size:18px;font-weight:650}
@@ -859,7 +869,11 @@ function tabellaCategorie(righe){
 function disegnaDashboard(){
   const c=document.getElementById('dashboard');
   if(!c)return;
-  if(!S.transazioni.length){c.innerHTML='<div class="segnaposto"><b>Nessun dato</b>Aggiungi qualche riga dalla scheda Dati.</div>';return}
+  // Componente temporaneo di test deploy, visibile solo nell'ambito Famiglia.
+  const bloccoTest=S.ambiente==='famiglia'
+    ?'<section class="blocco-test-deploy" role="status" aria-label="Test deploy">TEST</section>'
+    :'';
+  if(!S.transazioni.length){c.innerHTML=bloccoTest+'<div class="segnaposto"><b>Nessun dato</b>Aggiungi qualche riga dalla scheda Dati.</div>';return}
 
   const cfg=S.config.find(x=>x.anno===S.anno);
   const target=cfg?Number(cfg.budget_totale):0;
@@ -867,7 +881,7 @@ function disegnaDashboard(){
   const totAnno=datiAnno.reduce((a,d)=>a+d.totale,0);
   const nAnno=numeri(S.transazioni);
 
-  let h='<section class="pannello-anno">'
+  let h=bloccoTest+'<section class="pannello-anno">'
     +'<h2 class="titolo-sez">Riepilogo '+S.anno+'</h2>'
     +'<p class="sottotitolo">Target annuale (solo indicatore): '+eurTondo(target)+' €.</p>'
     +'<div class="griglia-anno"><div>'
