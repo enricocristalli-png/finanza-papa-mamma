@@ -512,9 +512,7 @@ function tabella(righe){
       +'<td class="debole nascosta" data-et="Sottocategoria">'+esc(t.categoria2||'—')+'</td>'
       +'<td class="debole nascosta" data-et="Soggetto">'+esc(t.soggetto||'—')+'</td>'
       +'<td class="debole nascosta" data-et="Data prevista">'+(t.is_budget?'fine mese':(dataIt(t.data_prevista)||'—'))+'</td>'
-      +(t.is_budget
-        ?'<td class="num calcolata" data-et="Importo previsto" title="Calcolato dal budget annuo">'+eur(t.importo_previsto)+ICONE.lucchetto+'</td>'
-        :'<td class="num" data-et="Importo previsto">'+eur(t.importo_previsto)+'</td>')
+      +'<td class="num" data-et="Importo previsto">'+eur(t.importo_previsto)+'</td>'
       +'<td class="debole nascosta" data-et="Data pagamento">'+(dataIt(t.data_effettiva)||'—')+'</td>'
       +'<td class="num '+(t.importo_effettivo==null?'debole':'')+'" data-et="Importo effettivo">'+eur(t.importo_effettivo)+'</td>'
       +'<td data-et="Stato"><span class="pillola '+cl+'">'+t.stato+'</span></td>'
@@ -544,7 +542,7 @@ function recapMese(m){
   const tuttiEffettivi=ord.length>0&&ord.every(t=>t.importo_effettivo!=null);
   return '<div class="recap">'
     +'<span>Spese fisse: <b>'+eurTondo(fisse)+' €</b></span>'
-    +'<span>Spese variabili: <b>'+eurTondo(ordinarie)+' €</b> ('+(tuttiEffettivi?'spesi':'budget')+')</span>'
+    +'<span>Spese variabili: <b>'+eurTondo(ordinarie)+' €</b> ('+(tuttiEffettivi?'spesi':'previste')+')</span>'
     +'</div>';
 }
 
@@ -804,7 +802,7 @@ function schedeRiepilogo(n){
       ['Spese totali previste',n.fisse.totale]])
     +scheda('Spese variabili',[
       ['Spese variabili effettuate',n.ordinarie.pagato],
-      ['Budget rimanente',n.ordinarie.previsto],
+      ['Spese previste',n.ordinarie.previsto],
       ['Totale previsto',n.ordinarie.totale]],true);
   if(n.straordinarie.totale>0)
     h+=scheda('Spese straordinarie',[
@@ -888,8 +886,7 @@ function disegnaDashboard(){
   h+='<section class="pannello-anno">'
     +'<h2 class="titolo-sez">Andamento mese per mese</h2>'
     +'<p class="sottotitolo">Ogni barra è la composizione del mese, con le spese fisse alla base e le variabili '
-    +'in cima. Finché non ci sono importi effettivi le barre hanno tutte la stessa altezza: le variabili '
-    +'assorbono quello che avanza dopo le spese fisse.</p>'
+    +'in cima. Gli importi previsti delle variabili sono inseriti liberamente; il target annuale è solo un indicatore.</p>'
     +barreMensili()
     +'</section>';
 
@@ -1064,10 +1061,10 @@ function leggi(v){
 function apriModifica(t){
   if(t.is_budget){
     const v=pannello('Variabili '+MESI[t.mese-1],
-      '<p style="margin:-6px 0 14px;color:var(--grigio);font-size:13.5px">L\'importo previsto è calcolato dal budget annuo e non è modificabile a mano: si aggiorna da solo quando chiudi i mesi precedenti.</p>'
+      '<p style="margin:-6px 0 14px;color:var(--grigio);font-size:13.5px">Importo previsto libero: il target annuale resta un indicatore e non modifica questa previsione.</p>'
       +'<div class="campo"><label>Movimento</label><input value="'+esc(t.movimento)+'" disabled></div>'
       +'<div class="coppia">'
-      +'<div class="campo"><label>Importo previsto</label><input value="'+eur(t.importo_previsto)+' €" disabled></div>'
+      +'<div class="campo"><label>Importo previsto</label><input id="mPrev" inputmode="decimal" value="'+(t.importo_previsto!=null?Number(t.importo_previsto).toFixed(2).replace(PUNTO,VIRGOLA):'')+'" placeholder="—"></div>'
       +'<div class="campo"><label>Importo effettivo</label><input id="mEff" inputmode="decimal" value="'+(t.importo_effettivo!=null?Number(t.importo_effettivo).toFixed(2).replace(PUNTO,VIRGOLA):'')+'" placeholder="—"></div></div>'
       +'<div class="campo"><label>Data pagamento</label><input type="date" id="mDataEff" value="'+(t.data_effettiva||'')+'"></div>',
       '<button class="secondario" data-chiudi>Annulla</button><button class="primario" id="ok">Salva</button>');
@@ -1075,6 +1072,7 @@ function apriModifica(t){
       e.target.disabled=true;
       try{
         await rest(T('transazioni')+'?id=eq.'+t.id,{method:'PATCH',body:JSON.stringify({
+          importo_previsto:numero(v.querySelector('#mPrev').value),
           importo_effettivo:numero(v.querySelector('#mEff').value),
           data_effettiva:v.querySelector('#mDataEff').value||null})});
         chiudi();messaggio('Salvato');await carica();
