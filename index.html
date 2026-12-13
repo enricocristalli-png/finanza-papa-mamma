@@ -440,11 +440,10 @@ async function carica(){
       rest(T('categorie1')+'?select=*&attivo=is.true&order=ordine.asc'),
       rest(T('categorie2')+'?select=*&attivo=is.true&order=nome.asc'),
       rest(T('soggetti')+'?select=*&attivo=is.true&order=nome.asc'),
-      rest(T('config_anno')+'?select=*&order=anno.asc'),
-      rest(T('v_budget_ordinarie')+'?anno=eq.'+S.anno+'&select=*&order=mese.asc')
+      rest(T('config_anno')+'?select=*&order=anno.asc')
     ]);
     S.transazioni=r[0]||[]; S.categorie1=r[1]||[]; S.categorie2=r[2]||[];
-    S.soggetti=r[3]||[]; S.config=r[4]||[]; S.budget=r[5]||[];
+    S.soggetti=r[3]||[]; S.config=r[4]||[];
     S.anni=S.config.map(x=>x.anno);
     tendineAnno();
     disegna();
@@ -866,14 +865,11 @@ function disegnaDashboard(){
   const target=cfg?Number(cfg.budget_totale):0;
   const datiAnno=aggrega(S.transazioni);
   const totAnno=datiAnno.reduce((a,d)=>a+d.totale,0);
-  const nelBudget=S.transazioni.filter(t=>t.conta_nel_budget).reduce((a,t)=>a+(importoDi(t)||0),0);
   const nAnno=numeri(S.transazioni);
 
   let h='<section class="pannello-anno">'
     +'<h2 class="titolo-sez">Riepilogo '+S.anno+'</h2>'
-    +'<p class="sottotitolo">Target '+eurTondo(target)+' € · impegnato '+eurTondo(nelBudget)+' € · '
-    +'restano '+eurTondo(target-nelBudget)+' € (straordinarie escluse). '
-    +'Dove c\'è un importo effettivo conta quello, altrimenti il previsto.</p>'
+    +'<p class="sottotitolo">Target annuale (solo indicatore): '+eurTondo(target)+' €.</p>'
     +'<div class="griglia-anno"><div>'
     +ciambella(datiAnno,300,'Totale anno',eurTondo(totAnno)+' €')
     +'</div><div>'
