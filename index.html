@@ -207,6 +207,7 @@ body.sola-lettura tbody tr{cursor:default}
 .sintesi{display:flex;gap:18px;color:var(--grigio-chiaro);font-size:12.5px;flex-wrap:wrap;margin-left:auto}
 .sintesi b{font-weight:600;color:var(--grigio);font-variant-numeric:tabular-nums}
 .corpo-mese{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;padding:18px}
+.torte-mese{display:flex;flex-direction:column;align-items:center;gap:18px}
 @media(max-width:900px){.corpo-mese{grid-template-columns:1fr}}
 
 .tab-cat{border:1px solid var(--bordo);border-radius:8px;overflow:hidden}
@@ -565,6 +566,8 @@ const TAVOLOZZA=[
 function coloriCategoria(){
   const m={};
   S.categorie1.forEach((c,i)=>{m[c.nome]=TAVOLOZZA[i%TAVOLOZZA.length]});
+  m.Fisse=['#0f9e6b','#8adcbb'];
+  m.Variabili=['#7b3fc4','#c4a8e8'];
   return m;
 }
 
@@ -581,6 +584,23 @@ function aggrega(righe){
     a.totale+=v;
   }
   return Array.from(m.values()).sort((a,b)=>b.totale-a.totale);
+}
+
+/* Aggrega le sole spese fisse e variabili, mantenendo distinta la quota pagata
+   da quella ancora prevista. Le straordinarie fuori budget restano escluse. */
+function aggregaFisseVariabili(righe){
+  const m=new Map();
+  const incluse=righe.filter(t=>isVariabile(t)||t.conta_nel_budget);
+  for(const t of incluse){
+    const v=importoDi(t);
+    if(v==null)continue;
+    const nome=isVariabile(t)?'Variabili':'Fisse';
+    if(!m.has(nome))m.set(nome,{nome,effettivo:0,previsto:0,totale:0});
+    const a=m.get(nome);
+    if(t.importo_effettivo!=null)a.effettivo+=v; else a.previsto+=v;
+    a.totale+=v;
+  }
+  return ['Fisse','Variabili'].map(nome=>m.get(nome)).filter(Boolean);
 }
 
 /* Stessa aggregazione, ma per soggetto invece che per categoria. */
@@ -907,8 +927,12 @@ function disegnaDashboard(){
       +'<h3>'+MESI[m-1]+'</h3>'
       +'<div class="sintesi"><span>Totale <b>'+eurTondo(n.totale)+' €</b></span>'
       +'<span>Pagato <b>'+eurTondo(n.pagato)+' €</b></span></div></summary>'
-      +'<div class="corpo-mese"><div>'+ciambella(dati,230,'Mese',eurTondo(n.totale)+' €')+'</div>'
-      +'<div>'+schedeRiepilogo(n)+tabellaCategorie(n.righe)+'</div></div></details>';
+      +'<div class="corpo-mese"><div class="torte-mese">'
+      +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Per categoria</p>'
+      +ciambella(dati,160,'Mese',eurTondo(n.totale)+' €')+'</div>'
+      +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Fisse + variabili</p>'
+      +ciambella(aggregaFisseVariabili(n.righe),160,'Fisse + variabili',eurTondo(n.fisse.totale+n.ordinarie.totale)+' €')+'</div>'
+      +'</div><div>'+schedeRiepilogo(n)+tabellaCategorie(n.righe)+'</div></div></details>';
   }
   c.innerHTML=h;
   // i mesi aperti restano aperti anche dopo un salvataggio, che ricarica tutto
