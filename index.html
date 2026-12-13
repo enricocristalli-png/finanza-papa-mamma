@@ -123,9 +123,9 @@ tfoot td{border-top:2px solid var(--bordo-forte);font-weight:650;background:#faf
 .pannello-anno{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--r);padding:20px 22px;margin:20px 0 26px}
 .titolo-sez{margin:0 0 4px;font-size:18px;font-weight:650}
 .sottotitolo{margin:0 0 18px;color:var(--grigio-chiaro);font-size:13px}
-.griglia-anno{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.griglia-anno{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.griglia-anno{grid-template-columns:1fr}}
-.grafici-anno{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.grafici-anno{display:flex;flex-direction:column;gap:22px;align-items:center}
 .grafico-anno-singolo{text-align:center;min-width:0}
 .grafico-anno-singolo .etichetta-grafico{font-size:12px;font-weight:600;margin:0 0 4px;color:var(--grigio)}
 
@@ -880,9 +880,9 @@ function disegnaDashboard(){
     +'<p class="sottotitolo">Target annuale (solo indicatore): '+eurTondo(target)+' €.</p>'
     +'<div class="griglia-anno"><div class="grafici-anno">'
     +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Totale anno</p>'
-    +ciambella(datiAnno,160,'Totale anno',eurTondo(totAnno)+' €')+'</div>'
+    +ciambella(datiAnno,300,'Totale anno',eurTondo(totAnno)+' €')+'</div>'
     +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Fisse + variabili</p>'
-    +ciambella(datiFisseVariabili,160,'Fisse + variabili',eurTondo(totFisseVariabili)+' €')+'</div>'
+    +ciambella(datiFisseVariabili,300,'Fisse + variabili',eurTondo(totFisseVariabili)+' €')+'</div>'
     +'</div><div>'
     +schedeRiepilogo(nAnno)
     +legenda(datiAnno,S.transazioni)
