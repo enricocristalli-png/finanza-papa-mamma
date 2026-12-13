@@ -532,11 +532,13 @@ function tabella(righe){
   return h;
 }
 
+function isVariabile(t){return !!(t.is_ordinarie||t.is_budget)}
+
 function recapMese(m){
   const tutte=S.transazioni.filter(t=>t.mese===m);
   let fisse=0;
-  tutte.filter(t=>!t.is_budget&&t.conta_nel_budget).forEach(t=>{fisse+=importoDi(t)||0});
-  const ord=tutte.filter(t=>t.is_budget);
+  tutte.filter(t=>!isVariabile(t)&&t.conta_nel_budget).forEach(t=>{fisse+=importoDi(t)||0});
+  const ord=tutte.filter(isVariabile);
   let ordinarie=0;
   ord.forEach(t=>{ordinarie+=importoDi(t)||0});
   const tuttiEffettivi=ord.length>0&&ord.every(t=>t.importo_effettivo!=null);
@@ -779,7 +781,7 @@ function numeri(righe){
            pagato:0,daPagare:0,totale:0,righe:righe};
   for(const t of righe){
     const v=importoDi(t)||0;
-    const g=t.is_budget?n.ordinarie:(t.conta_nel_budget?n.fisse:n.straordinarie);
+    const g=isVariabile(t)?n.ordinarie:(t.conta_nel_budget?n.fisse:n.straordinarie);
     if(t.importo_effettivo!=null){g.pagato+=v;n.pagato+=v}
     else{g.previsto+=v;n.daPagare+=v}
     g.totale+=v; n.totale+=v;
