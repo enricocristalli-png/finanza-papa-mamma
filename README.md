@@ -17,6 +17,8 @@ Online su https://finanza-papa-mamma.netlify.app
 Netlify è collegato a questo repository: ogni commit su `main` va online in automatico
 (nessun comando da lanciare). Ogni pull request genera un'anteprima con un link dedicato.
 
+Le anteprime possono essere usate per verificare le modifiche prima del merge, incluso il flusso di accesso Google.
+
 Flusso consigliato per le modifiche (anche fatte con Claude o ChatGPT):
 1. lavorare su un branch, non direttamente su `main`;
 2. aprire una pull request e provare l'anteprima di Netlify;
