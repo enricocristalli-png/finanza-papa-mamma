@@ -866,6 +866,11 @@ function disegnaDashboard(){
   const datiAnno=aggrega(S.transazioni);
   const totAnno=datiAnno.reduce((a,d)=>a+d.totale,0);
   const nAnno=numeri(S.transazioni);
+  // Seconda torta: include le spese fisse nel budget e tutte le variabili,
+  // escludendo le straordinarie fuori budget.
+  const righeFisseVariabili=S.transazioni.filter(t=>isVariabile(t)||t.conta_nel_budget);
+  const datiFisseVariabili=aggrega(righeFisseVariabili);
+  const totFisseVariabili=datiFisseVariabili.reduce((a,d)=>a+d.totale,0);
 
   let h='<section class="pannello-anno">'
     +'<h2 class="titolo-sez">Riepilogo '+S.anno+'</h2>'
@@ -876,6 +881,16 @@ function disegnaDashboard(){
     +schedeRiepilogo(nAnno)
     +legenda(datiAnno,S.transazioni)
     +bloccoSoggetti(S.transazioni)
+    +'</div></div>'
+    +'</section>';
+
+  h+='<section class="pannello-anno">'
+    +'<h2 class="titolo-sez">Spese fisse + variabili</h2>'
+    +'<p class="sottotitolo">Composizione delle spese ordinarie dell’anno; le spese straordinarie sono escluse.</p>'
+    +'<div class="griglia-anno"><div>'
+    +ciambella(datiFisseVariabili,300,'Fisse + variabili',eurTondo(totFisseVariabili)+' €')
+    +'</div><div>'
+    +legenda(datiFisseVariabili,righeFisseVariabili)
     +'</div></div>'
     +'</section>';
 
