@@ -125,6 +125,9 @@ tfoot td{border-top:2px solid var(--bordo-forte);font-weight:650;background:#faf
 .sottotitolo{margin:0 0 18px;color:var(--grigio-chiaro);font-size:13px}
 .griglia-anno{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.griglia-anno{grid-template-columns:1fr}}
+.grafici-anno{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.grafico-anno-singolo{text-align:center;min-width:0}
+.grafico-anno-singolo .etichetta-grafico{font-size:12px;font-weight:600;margin:0 0 4px;color:var(--grigio)}
 
 .legenda{display:flex;flex-direction:column;gap:2px}
 .voce-legenda-box{border-radius:7px;overflow:hidden}
@@ -875,22 +878,15 @@ function disegnaDashboard(){
   let h='<section class="pannello-anno">'
     +'<h2 class="titolo-sez">Riepilogo '+S.anno+'</h2>'
     +'<p class="sottotitolo">Target annuale (solo indicatore): '+eurTondo(target)+' €.</p>'
-    +'<div class="griglia-anno"><div>'
-    +ciambella(datiAnno,300,'Totale anno',eurTondo(totAnno)+' €')
+    +'<div class="griglia-anno"><div class="grafici-anno">'
+    +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Totale anno</p>'
+    +ciambella(datiAnno,160,'Totale anno',eurTondo(totAnno)+' €')+'</div>'
+    +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Fisse + variabili</p>'
+    +ciambella(datiFisseVariabili,160,'Fisse + variabili',eurTondo(totFisseVariabili)+' €')+'</div>'
     +'</div><div>'
     +schedeRiepilogo(nAnno)
     +legenda(datiAnno,S.transazioni)
     +bloccoSoggetti(S.transazioni)
-    +'</div></div>'
-    +'</section>';
-
-  h+='<section class="pannello-anno">'
-    +'<h2 class="titolo-sez">Spese fisse + variabili</h2>'
-    +'<p class="sottotitolo">Composizione delle spese ordinarie dell’anno; le spese straordinarie sono escluse.</p>'
-    +'<div class="griglia-anno"><div>'
-    +ciambella(datiFisseVariabili,300,'Fisse + variabili',eurTondo(totFisseVariabili)+' €')
-    +'</div><div>'
-    +legenda(datiFisseVariabili,righeFisseVariabili)
     +'</div></div>'
     +'</section>';
 
