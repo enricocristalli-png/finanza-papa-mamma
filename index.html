@@ -929,9 +929,9 @@ function disegnaDashboard(){
       +'<span>Pagato <b>'+eurTondo(n.pagato)+' €</b></span></div></summary>'
       +'<div class="corpo-mese"><div class="torte-mese">'
       +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Per categoria</p>'
-      +ciambella(dati,230,'Mese',eurTondo(n.totale)+' €')+'</div>'
+      +ciambella(dati,160,'Mese',eurTondo(n.totale)+' €')+'</div>'
       +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Fisse + variabili</p>'
-      +ciambella(aggregaFisseVariabili(n.righe),230,'Fisse + variabili',eurTondo(n.fisse.totale+n.ordinarie.totale)+' €')+'</div>'
+      +ciambella(aggregaFisseVariabili(n.righe),160,'Fisse + variabili',eurTondo(n.fisse.totale+n.ordinarie.totale)+' €')+'</div>'
       +'</div><div>'+schedeRiepilogo(n)+tabellaCategorie(n.righe)+'</div></div></details>';
   }
   c.innerHTML=h;
