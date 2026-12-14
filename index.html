@@ -896,8 +896,8 @@ function disegnaDashboard(){
   const totFisseVariabili=datiFisseVariabili.reduce((a,d)=>a+d.totale,0);
 
   let h='<section class="pannello-anno">'
-    +'<h2 class="titolo-sez">Riepilogo '+S.anno+'</h2>'
-    +'<p class="sottotitolo">Target annuale (solo indicatore): '+eurTondo(target)+' €.</p>'
+    +'<h2 class="titolo-sez">Riepilogo '+S.anno+' <b>'+(S.ambiente==='laura'?'Laura':'Famiglia')+'</b></h2>'
+    +'<p class="sottotitolo">Target annuale (solo indicatore): '+eurTondo(target)+' €. Risultato: '+eurTondo(target-totFisseVariabili)+' €.</p>'
     +'<div class="griglia-anno"><div class="grafici-anno">'
     +'<div class="grafico-anno-singolo"><p class="etichetta-grafico">Totale anno</p>'
     +ciambella(datiAnno,300,'Totale anno',eurTondo(totAnno)+' €')+'</div>'
