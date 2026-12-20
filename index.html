@@ -998,7 +998,9 @@ const optSog=sel=>'<option value="">— nessuno —</option>'
 
 function modulo(t){
   t=t||{};
-  const primaria=S.categorie1.filter(c=>!c.is_ordinarie);
+  // In modifica includiamo anche la categoria attuale se è ordinaria:
+  // altrimenti le righe variabili non hanno alcun pulsante selezionato e Salva si interrompe.
+  const primaria=S.categorie1.filter(c=>!c.is_ordinarie||c.id===t.categoria1_id);
   const cat1=t.categoria1_id||(primaria[0]&&primaria[0].id);
   return '<div class="campo"><label>Movimento</label>'
     +'<input id="mMov" value="'+esc(t.movimento||'')+'" placeholder="es. Gas Astea" autocomplete="off"></div>'
