@@ -21,13 +21,13 @@ input,select,textarea{font:inherit;color:inherit}
 
 body[data-ambiente="laura"]{--verde:#6a3fc4;--verde-chiaro:#efe8fb}
 
-.ambiente-barra{background:var(--testo)}
+.ambiente-barra{background:var(--testo);position:sticky;top:0;z-index:50}
 .ambiente-barra .contenitore{padding-top:env(safe-area-inset-top);display:flex;align-items:center;height:38px;gap:8px}
 .ambiente-etichetta{color:#9aa39f;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650}
 .selAmbiente{appearance:none;-webkit-appearance:none;border:1px solid #444d49;background:#262c29 url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239aa39f%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6 9 6 6 6-6%22/></svg>') no-repeat right 10px center/13px;
   color:#fff;border-radius:7px;padding:5px 30px 5px 11px;font-size:13.5px;font-weight:650}
 
-.barra{background:var(--bianco);border-bottom:1px solid var(--bordo);position:sticky;top:0;z-index:30}
+.barra{background:var(--bianco);border-bottom:1px solid var(--bordo);position:sticky;top:38px;z-index:40}
 .barra .contenitore{display:flex;align-items:center;gap:30px;height:56px;padding-top:env(safe-area-inset-top)}
 .logo{font-weight:650;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap}
 .logo span{color:var(--verde)}
@@ -36,7 +36,7 @@ body[data-ambiente="laura"]{--verde:#6a3fc4;--verde-chiaro:#efe8fb}
 .schede button:hover{color:var(--testo)}
 .schede button[aria-selected=true]{color:var(--verde);border-bottom-color:var(--verde);font-weight:600}
 
-.filtri{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--r);padding:14px 16px;margin:20px 0 16px}
+.filtri{background:var(--bianco);border:1px solid var(--bordo);border-radius:var(--r);padding:14px 16px;margin:20px 0 16px;position:sticky;top:94px;z-index:30}
 .filtri h2{margin:0 0 11px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--grigio-chiaro);font-weight:650}
 .riga-filtri{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .filtri select,.filtri input[type=search]{border:1px solid var(--bordo-forte);border-radius:8px;padding:8px 10px;background:var(--bianco);min-width:0;max-width:100%}
