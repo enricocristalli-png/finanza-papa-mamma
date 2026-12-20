@@ -521,7 +521,7 @@ function tabella(righe){
       +'<td data-et="Stato"><span class="pillola '+cl+'">'+t.stato+'</span></td>'
       +'<td class="azioni">'
         +'<button class="icona" data-az="mod" aria-label="Modifica">'+ICONE.matita+'</button>'
-        +(t.is_budget?''
+        +(t.is_budget&&!movimentoVariabileLibero(t)?''
           :'<button class="icona" data-az="dup" aria-label="Duplica">'+ICONE.copia+'</button>'
            +'<button class="icona rossa" data-az="del" aria-label="Elimina">'+ICONE.cestino+'</button>')
       +'</td></tr>';
