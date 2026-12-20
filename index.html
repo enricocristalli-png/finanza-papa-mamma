@@ -513,7 +513,7 @@ function tabella(righe){
       +'<td class="movimento titolo" data-et="Movimento">'+esc(t.movimento)+'</td>'
       +'<td data-et="Categoria">'+esc(t.categoria1)+(t.conta_nel_budget?'':'<span class="pillola p-fuori">non nel budget</span>')+'</td>'
       +'<td class="debole nascosta" data-et="Sottocategoria">'+esc(t.categoria2||'—')+'</td>'
-      +'<td class="debole nascosta" data-et="Soggetto">'+esc(t.soggetto||'—')+'</td>'
+      +'<td class="debole '+(movimentoVariabileLibero(t)?'':'nascosta')+'" data-et="Soggetto">'+esc(t.soggetto||'—')+'</td>'
       +'<td class="debole nascosta" data-et="Data prevista">'+(t.is_budget?'fine mese':(dataIt(t.data_prevista)||'—'))+'</td>'
       +'<td class="num" data-et="Importo previsto">'+eur(t.importo_previsto)+'</td>'
       +'<td class="debole nascosta" data-et="Data pagamento">'+(dataIt(t.data_effettiva)||'—')+'</td>'
@@ -996,11 +996,19 @@ const optSog=sel=>'<option value="">— nessuno —</option>'
   +S.soggetti.map(s=>'<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+esc(s.nome)+'</option>').join('')
   +'<option value="__nuovo__">+ Crea nuovo soggetto…</option>';
 
-function modulo(t){
+function movimentoVariabileLibero(t){
+  if(S.ambiente!=='famiglia'||!t)return false;
+  const categoria=String(t.categoria1||'').trim().toLowerCase();
+  const movimento=String(t.movimento||'').trim().toLowerCase();
+  return categoria==='variabili banca etica'
+    ||categoria==='variabili fineco'
+    ||movimento==='variabili revolut';
+}
+function modulo(t,libero){
   t=t||{};
-  // In modifica includiamo anche la categoria attuale se è ordinaria:
-  // altrimenti le righe variabili non hanno alcun pulsante selezionato e Salva si interrompe.
-  const primaria=S.categorie1.filter(c=>!c.is_ordinarie||c.id===t.categoria1_id);
+  // Per i tre movimenti variabili Famiglia la categoria è completamente modificabile.
+  // Negli altri casi manteniamo la selezione delle categorie ordinarie già esistente.
+  const primaria=libero?S.categorie1:S.categorie1.filter(c=>!c.is_ordinarie||c.id===t.categoria1_id);
   const cat1=t.categoria1_id||(primaria[0]&&primaria[0].id);
   return '<div class="campo"><label>Movimento</label>'
     +'<input id="mMov" value="'+esc(t.movimento||'')+'" placeholder="es. Gas Astea" autocomplete="off"></div>'
@@ -1093,7 +1101,10 @@ function leggi(v){
 }
 
 function apriModifica(t){
-  if(t.is_budget){
+  // Questi movimenti Famiglia usano il modulo completo anche se sono righe di budget:
+  // soggetto, nome, categoria, sottocategoria, date, importi e note restano modificabili.
+  const libero=movimentoVariabileLibero(t);
+  if(t.is_budget&&!libero){
     const v=pannello('Variabili '+MESI[t.mese-1],
       '<p style="margin:-6px 0 14px;color:var(--grigio);font-size:13.5px">Importo previsto libero: il target annuale resta un indicatore e non modifica questa previsione.</p>'
       +'<div class="campo"><label>Movimento</label><input value="'+esc(t.movimento)+'" disabled></div>'
@@ -1118,7 +1129,7 @@ function apriModifica(t){
     };
     return;
   }
-  const v=pannello('Modifica riga',modulo(t),
+  const v=pannello('Modifica riga',modulo(t,libero),
     '<button class="secondario" data-chiudi>Annulla</button><button class="primario" id="ok">Salva</button>');
   collega(v);
   v.querySelector('#ok').onclick=async e=>{
