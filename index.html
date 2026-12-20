@@ -1086,7 +1086,7 @@ function leggi(v){
     categoria1_id:v.querySelector('#mCat1 button[aria-pressed=true]').dataset.id,
     categoria2_id:c2&&c2.indexOf('__')!==0?c2:null,
     soggetto_id:sg&&sg.indexOf('__')!==0?sg:null,
-    data_prevista:(numero(v.querySelector('#mEff').value)!=null&&de)?de:(dp||null),importo_previsto:numero(v.querySelector('#mPrev').value),
+    data_prevista:(numero(v.querySelector('#mEff').value)!=null&&de)?de:(dp||null),importo_previsto:numero(v.querySelector('#mEff').value)!=null?numero(v.querySelector('#mEff').value):numero(v.querySelector('#mPrev').value),
     data_effettiva:de||null,
     importo_effettivo:numero(v.querySelector('#mEff').value),
     note:v.querySelector('#mNote').value.trim()||null};
@@ -1106,7 +1106,8 @@ function apriModifica(t){
       e.target.disabled=true;
       try{
         await rest(T('transazioni')+'?id=eq.'+t.id,{method:'PATCH',body:JSON.stringify({
-          importo_previsto:numero(v.querySelector('#mPrev').value),
+          importo_previsto:numero(v.querySelector('#mEff').value)!=null
+            ?numero(v.querySelector('#mEff').value):numero(v.querySelector('#mPrev').value),
           importo_effettivo:numero(v.querySelector('#mEff').value),
           data_prevista:numero(v.querySelector('#mEff').value)!=null
             ?(v.querySelector('#mDataEff').value||t.data_prevista||null)
