@@ -568,6 +568,12 @@ function coloriCategoria(){
   S.categorie1.forEach((c,i)=>{m[c.nome]=TAVOLOZZA[i%TAVOLOZZA.length]});
   m.Fisse=['#0f9e6b','#8adcbb'];
   m.Variabili=['#7b3fc4','#c4a8e8'];
+  // In Famiglia, Banca Etica e Fineco sono due conti della stessa area variabile:
+  // mantengono quindi la medesima tinta anche se restano categorie distinte.
+  if(S.ambiente==='famiglia'){
+    m['Variabili Banca Etica']=m.Variabili;
+    m['Variabili Fineco']=m.Variabili;
+  }
   return m;
 }
 
