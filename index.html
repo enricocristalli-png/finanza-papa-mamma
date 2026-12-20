@@ -513,7 +513,7 @@ function tabella(righe){
       +'<td class="movimento titolo" data-et="Movimento">'+esc(t.movimento)+'</td>'
       +'<td data-et="Categoria">'+esc(t.categoria1)+(t.conta_nel_budget?'':'<span class="pillola p-fuori">non nel budget</span>')+'</td>'
       +'<td class="debole nascosta" data-et="Sottocategoria">'+esc(t.categoria2||'—')+'</td>'
-      +'<td class="debole nascosta" data-et="Soggetto">'+esc(t.soggetto||'—')+'</td>'
+      +'<td class="debole '+(movimentoVariabileLibero(t)?'':'nascosta')+'" data-et="Soggetto">'+esc(t.soggetto||'—')+'</td>'
       +'<td class="debole nascosta" data-et="Data prevista">'+(t.is_budget?'fine mese':(dataIt(t.data_prevista)||'—'))+'</td>'
       +'<td class="num" data-et="Importo previsto">'+eur(t.importo_previsto)+'</td>'
       +'<td class="debole nascosta" data-et="Data pagamento">'+(dataIt(t.data_effettiva)||'—')+'</td>'
